@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>黄龙溪谷 · 流浪犬救助公示 v4</title>
+<style>
+:root{
+  --o:#F3A04C;--oa:#E58522;--ol:#FFF4E6;
+  --bg:#F4F4F6;--card:#fff;
+  --t1:rgba(0,0,0,.82);--t2:rgba(0,0,0,.50);--t3:rgba(0,0,0,.28);
+  --r1:16px;--r2:12px;--r3:8px;
+  --sh:0 1px 4px rgba(0,0,0,.06),0 2px 12px rgba(0,0,0,.04);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;background:var(--bg);color:var(--t1);font-size:15px;}
+
+/* ── 布局 ── */
+.wrap{max-width:680px;margin:0 auto;padding:0 0 96px;}
+
+/* ── Hero ── */
+.hero{background:linear-gradient(145deg,#FFF4E6 0%,#FFFAF2 60%,#F4F4F6 100%);border-bottom:1px solid #F0E8D8;padding:32px 20px 24px;text-align:center;}
+.hero h1{font-size:22px;font-weight:700;color:var(--oa);letter-spacing:.5px;}
+.hero .sub{font-size:13px;color:var(--t2);margin-top:6px;line-height:1.6;}
+.hero .notice{margin-top:16px;background:rgba(239,68,68,.07);border:1px solid rgba(239,68,68,.18);border-radius:var(--r3);padding:10px 14px;font-size:13px;color:#B91C1C;line-height:1.5;text-align:left;}
+
+/* ── Stats ── */
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:16px 16px 0;}
+.stat-card{background:var(--card);border-radius:var(--r2);padding:14px 12px;text-align:center;border:.5px solid rgba(0,0,0,.07);box-shadow:var(--sh);}
+.stat-num{font-size:28px;font-weight:700;color:var(--o);line-height:1;}
+.stat-label{font-size:11px;color:var(--t2);margin-top:4px;}
+
+/* ── Progress ── */
+.progress-block{background:var(--card);border-radius:var(--r2);margin:12px 16px 0;padding:16px;border:.5px solid rgba(0,0,0,.07);box-shadow:var(--sh);}
+.pb-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;}
+.pb-label{font-size:13px;color:var(--t2);}
+.pb-val{font-size:12px;font-weight:600;color:var(--t1);}
+.pbar-track{background:#F0F0F0;border-radius:99px;height:8px;overflow:hidden;margin-bottom:12px;}
+.pbar-fill{height:100%;border-radius:99px;width:0;transition:width .7s ease;}
+.pbar-snip{background:linear-gradient(90deg,#EC4899,#F9A8D4);}
+.pbar-place{background:linear-gradient(90deg,#10B981,#6EE7B7);}
+
+/* ── 节标题 ── */
+.sec-title{font-size:16px;font-weight:700;margin:20px 16px 12px;display:flex;align-items:center;gap:8px;}
+.sec-title::after{content:'';flex:1;height:1px;background:rgba(0,0,0,.08);}
+
+/* ── 筛选 ── */
+.filter-row{display:flex;gap:8px;padding:0 16px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;}
+.filter-row::-webkit-scrollbar{display:none;}
+.fbtn{white-space:nowrap;padding:7px 15px;border-radius:99px;font-size:13px;font-weight:500;border:1.5px solid #E0E0E0;background:white;color:var(--t2);cursor:pointer;transition:all .2s;}
+.fbtn.on{border-color:var(--o);background:var(--ol);color:var(--oa);font-weight:600;}
+
+/* ── 卡片列表 ── */
+.dogs-wrap{padding:12px 16px 0;display:flex;flex-direction:column;gap:12px;}
+
+/* ── 狗狗卡片 ── */
+.dcard{background:var(--card);border-radius:var(--r1);border:.5px solid rgba(0,0,0,.07);box-shadow:var(--sh);overflow:hidden;}
+.dcard-head{display:flex;align-items:flex-start;gap:12px;padding:14px 14px 0;}
+.demo{font-size:42px;line-height:1;flex-shrink:0;}
+.dcard-hi{flex:1;min-width:0;}
+.dcard-nr{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.dname{font-size:17px;font-weight:700;}
+.dmeta{font-size:12px;color:var(--t2);margin-top:3px;}
+/* 状态徽章 */
+.sbadge{font-size:11px;font-weight:600;padding:3px 9px;border-radius:99px;white-space:nowrap;}
+.s-capture  {background:#FEE2E2;color:#DC2626;}
+.s-sterilize{background:#FEF9C3;color:#B45309;}
+.s-sterilized{background:#FDF2F8;color:#9D174D;}
+.s-place    {background:#DBEAFE;color:#1D4ED8;}
+.s-placed   {background:#DCFCE7;color:#15803D;}
+.s-adopted  {background:#F0FDF4;color:#166534;border:1px solid #BBF7D0;}
+/* 描述 */
+.ddesc{font-size:13px;color:var(--t2);line-height:1.55;padding:10px 14px 0;}
+/* 行动标签 */
+.atag-row{display:flex;flex-wrap:wrap;gap:7px;padding:10px 14px;}
+.atag{display:inline-flex;align-items:center;gap:4px;padding:6px 12px;border-radius:99px;font-size:12px;font-weight:500;cursor:pointer;transition:opacity .15s;user-select:none;}
+.atag:active{opacity:.7;}
+.atag-guardian{background:#E0F2FE;color:#0369A1;}
+.atag-foster  {background:#FFF7ED;color:#C2410C;}
+.atag-sterilize{background:#FDF2F8;color:#BE185D;}
+.atag-food    {background:#FEFCE8;color:#A16207;}
+.atag-adopt   {background:#F0FDF4;color:#15803D;}
+/* 云家长区 */
+.gz{margin:0 14px 12px;background:#FFFBF4;border:1px solid #FFE4B5;border-radius:var(--r3);padding:10px 12px;}
+.gz-title{font-size:11px;font-weight:600;color:#B45309;margin-bottom:6px;}
+.gz-slot{font-size:12px;color:var(--t2);}
+.g-name{display:inline-flex;align-items:center;gap:4px;background:white;border:1px solid #FFD580;border-radius:6px;padding:3px 8px;font-size:12px;color:var(--t1);}
+/* 进度条(卡片内) */
+.dpct-wrap{padding:0 14px 12px;}
+.dpct-track{background:#F0F0F0;border-radius:99px;height:5px;overflow:hidden;}
+.dpct-fill{height:100%;border-radius:99px;}
+/* 时间线折叠 */
+.tl-toggle{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-top:1px solid #F5F5F5;cursor:pointer;user-select:none;}
+.tl-toggle-label{font-size:12px;font-weight:600;color:var(--t2);display:flex;align-items:center;gap:5px;}
+.tl-icon{font-size:11px;color:var(--t3);transition:transform .25s;}
+.tl-toggle.open .tl-icon{transform:rotate(180deg);}
+.tl-body{display:none;padding:12px 14px 14px;border-top:1px solid #F5F5F5;}
+.tl-body.open{display:block;}
+.tl-item{position:relative;padding-left:18px;padding-bottom:12px;}
+.tl-item:last-child{padding-bottom:0;}
+.tl-item::before{content:'';position:absolute;left:5px;top:7px;bottom:0;width:1px;background:#E8E8E8;}
+.tl-item:last-child::before{display:none;}
+.tl-item::after{content:'';position:absolute;left:1px;top:5px;width:9px;height:9px;border-radius:50%;background:var(--o);border:2px solid white;box-shadow:0 0 0 1.5px var(--o);}
+.tl-date{font-size:11px;font-weight:600;color:var(--t3);}
+.tl-text{font-size:12px;color:var(--t2);margin-top:3px;line-height:1.55;}
+
+/* ── 资金公示 ── */
+.expense-card{background:var(--card);border-radius:var(--r2);margin:0 16px;padding:16px;border:.5px solid rgba(0,0,0,.07);box-shadow:var(--sh);}
+.expense-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.expense-item{text-align:center;}
+.ev{font-size:18px;font-weight:700;}
+.ei  .ev{color:#22C55E;}
+.eo  .ev{color:#EF4444;}
+.eb  .ev{color:var(--o);}
+.expense-label{font-size:11px;color:var(--t2);margin-top:4px;}
+.expense-divider{height:1px;background:#F0F0F0;margin:12px 0;}
+.expense-note{font-size:11px;color:var(--t3);text-align:center;line-height:1.7;}
+
+/* ── 排行榜 ── */
+.board-wrap{padding:0 16px;display:flex;flex-direction:column;gap:8px;}
+.board-item{background:var(--card);border-radius:var(--r2);padding:12px 14px;display:flex;align-items:center;gap:12px;border:.5px solid rgba(0,0,0,.07);box-shadow:var(--sh);}
+.board-rank{font-size:20px;width:28px;text-align:center;flex-shrink:0;}
+.board-avatar{font-size:28px;flex-shrink:0;}
+.board-info{flex:1;min-width:0;}
+.board-name{font-size:14px;font-weight:600;}
+.board-dogs{font-size:12px;color:var(--t2);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.board-right{text-align:right;flex-shrink:0;}
+.board-months{font-size:20px;font-weight:700;color:var(--o);line-height:1;}
+.board-label{font-size:11px;color:var(--t3);margin-top:2px;}
+
+/* ── Q&A ── */
+.qa-wrap{padding:0 16px;display:flex;flex-direction:column;gap:8px;}
+.qa-item{background:var(--card);border-radius:var(--r2);overflow:hidden;border:.5px solid rgba(0,0,0,.07);box-shadow:var(--sh);}
+.qa-q{padding:14px;font-size:14px;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;user-select:none;}
+.qa-q::after{content:'▾';color:var(--t3);font-size:12px;flex-shrink:0;transition:transform .25s;}
+.qa-item.open .qa-q::after{transform:rotate(180deg);}
+.qa-a{display:none;padding:0 14px 14px;font-size:13px;color:var(--t2);line-height:1.7;border-top:1px solid #F5F5F5;padding-top:12px;}
+.qa-item.open .qa-a{display:block;}
+
+/* ── CTA ── */
+.cta-wrap{padding:0 16px;display:flex;flex-direction:column;gap:10px;}
+.cta-btn{width:100%;height:50px;border-radius:var(--r2);border:0;font-size:15px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:opacity .15s;}
+.cta-btn:active{opacity:.8;}
+.cta-primary{background:var(--o);color:white;}
+.cta-secondary{background:var(--card);border:1.5px solid var(--o);color:var(--oa);}
+
+/* ── 支付 Modal（底部弹出）── */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;display:none;align-items:flex-end;justify-content:center;}
+.modal-overlay.open{display:flex;}
+.modal-sheet{background:white;border-radius:20px 20px 0 0;width:100%;max-width:680px;padding:24px 24px 44px;animation:slideUp .28s ease;}
+@keyframes slideUp{from{transform:translateY(100%);}to{transform:translateY(0);}}
+.modal-handle{width:36px;height:4px;background:#E0E0E0;border-radius:99px;margin:0 auto 20px;}
+.modal-title{font-size:18px;font-weight:700;text-align:center;margin-bottom:4px;}
+.modal-subtitle{font-size:13px;color:var(--t2);text-align:center;margin-bottom:20px;}
+.qr-box{width:200px;height:200px;margin:0 auto;background:#F8F8F8;border:1.5px dashed #D0D0D0;border-radius:var(--r2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;}
+.qr-box-icon{font-size:42px;}
+.qr-box-hint{font-size:11px;color:var(--t3);text-align:center;line-height:1.6;}
+.modal-note{font-size:12px;color:var(--t2);text-align:center;margin:16px 0;line-height:1.7;}
+.modal-close{width:100%;height:46px;border-radius:var(--r2);border:0;background:#F4F4F6;font-size:15px;font-weight:600;color:var(--t2);cursor:pointer;}
+
+/* ── FAB ── */
+.fab{position:fixed;bottom:24px;right:20px;background:var(--o);color:white;border:0;border-radius:99px;padding:13px 22px;font-size:14px;font-weight:600;cursor:pointer;box-shadow:0 4px 16px rgba(243,160,76,.45);display:flex;align-items:center;gap:6px;z-index:100;transition:transform .15s;}
+.fab:active{transform:scale(.96);}
+
+/* ── footer ── */
+.footer{text-align:center;padding:32px 16px 16px;font-size:11px;color:var(--t3);line-height:1.9;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ══════════ HERO ══════════ -->
+<div class="hero">
+  <h1>🐾 黄龙溪谷流浪犬救助公示</h1>
+  <p class="sub">让每一份善意都有迹可循 · 业主共治 · 生命友好小区</p>
+  <div class="notice" id="noticeBar">
+    📢 <strong>最新动态（06-17）：</strong>公主已从保安处接回，目前在宠物医院观察，等待安置至禾韵山庄。奶黄包诱捕工作持续进行中。
+  </div>
+</div>
+
+<!-- ══════════ STATS ══════════ -->
+<div class="stats-row">
+  <div class="stat-card"><div class="stat-num" id="statTotal">—</div><div class="stat-label">在册犬只</div></div>
+  <div class="stat-card"><div class="stat-num" id="statSter">—</div><div class="stat-label">已绝育</div></div>
+  <div class="stat-card"><div class="stat-num" id="statAdopted">—</div><div class="stat-label">已领养</div></div>
+</div>
+
+<!-- ══════════ PROGRESS ══════════ -->
+<div class="progress-block">
+  <div class="pb-row"><span class="pb-label">✂️ 绝育进度</span><span class="pb-val" id="sterText">— / —</span></div>
+  <div class="pbar-track"><div class="pbar-fill pbar-snip" id="sterBar"></div></div>
+  <div class="pb-row"><span class="pb-label">🏠 安置进度</span><span class="pb-val" id="placeText">— / —</span></div>
+  <div class="pbar-track"><div class="pbar-fill pbar-place" id="placeBar"></div></div>
+</div>
+
+<!-- ══════════ DOGS ══════════ -->
+<div class="sec-title">🐕 犬只档案</div>
+<div class="filter-row">
+  <button class="fbtn on" data-f="all">全部</button>
+  <button class="fbtn" data-f="urgent">⚠️ 紧急</button>
+  <button class="fbtn" data-f="placed">🏠 已安置</button>
+  <button class="fbtn" data-f="adopted">🎉 已领养</button>
+</div>
+<div class="dogs-wrap" id="dogsWrap"></div>
+
+<!-- ══════════ EXPENSE ══════════ -->
+<div class="sec-title">💰 资金公示</div>
+<div class="expense-card">
+  <div class="expense-row">
+    <div class="expense-item ei"><div class="ev" id="totalIn">…</div><div class="expense-label">累计收入</div></div>
+    <div class="expense-item eo"><div class="ev" id="totalOut">…</div><div class="expense-label">累计支出</div></div>
+    <div class="expense-item eb"><div class="ev" id="balance">…</div><div class="expense-label">当前余额</div></div>
+  </div>
+  <div class="expense-divider"></div>
+  <div class="expense-note">账目由志愿者小组统一管理，每月在业主群公示<br>支出用途：寄养费 · 绝育手术 · 医疗 · 日常口粮</div>
+</div>
+
+<!-- ══════════ LEADERBOARD ══════════ -->
+<div class="sec-title">🏆 云家长排行榜</div>
+<div class="board-wrap" id="boardWrap"></div>
+<div style="padding:12px 16px 0;">
+  <button class="cta-btn cta-secondary" style="height:44px;font-size:14px;" id="joinBoardBtn">☁️ 我要成为云家长</button>
+</div>
+
+<!-- ══════════ Q&A ══════════ -->
+<div class="sec-title">❓ 常见问题</div>
+<div class="qa-wrap">
+  <div class="qa-item">
+    <div class="qa-q">什么是"云家长"？</div>
+    <div class="qa-a">云家长是远程认领制度：您每月资助一只狗狗的寄养费（约¥200–300），即可成为该犬只的云家长。您的名字将显示在狗狗档案卡上，并定期收到照片和动态更新，无需亲自照顾，全程线上。</div>
+  </div>
+  <div class="qa-item">
+    <div class="qa-q">狗狗被安置在哪里？</div>
+    <div class="qa-a">主要安置在禾韵山庄等专业寄养场所，也有部分由热心居民家养。山庄环境宽敞，志愿者定期探视并分享照片和视频。</div>
+  </div>
+  <div class="qa-item">
+    <div class="qa-q">捐款具体用在哪里？</div>
+    <div class="qa-a">所有资金统一用于：寄养费、绝育手术费、医疗费和日常口粮。账目每月在业主群公示，加入"家园共治群"可随时查看详细账单。</div>
+  </div>
+  <div class="qa-item">
+    <div class="qa-q">如何参与领养？</div>
+    <div class="qa-a">联系业主志愿者群了解可领养犬只详情。领养前需签署领养协议，承诺妥善照料。我们会进行定期后续回访，确保狗狗生活幸福。</div>
+  </div>
+  <div class="qa-item">
+    <div class="qa-q">如何加入志愿者团队？</div>
+    <div class="qa-a">联系李兵夫妇或业主志愿者加入"家园共治群"。志愿服务包括：日常投喂、爱心家庭联络、领养对接、账目公示协助等，欢迎您加入！</div>
+  </div>
+</div>
+
+<!-- ══════════ CTA ══════════ -->
+<div class="sec-title">🤝 参与共治</div>
+<div class="cta-wrap">
+  <button class="cta-btn cta-primary" id="donateBtn">❤️ 爱心捐款</button>
+  <button class="cta-btn cta-secondary" id="groupBtn">💬 加入家园共治群</button>
+</div>
+
+<!-- ══════════ FOOTER ══════════ -->
+<div class="footer">
+  黄龙溪谷业主志愿者团队 · 家园共治发起人：李兵夫妇<br>
+  本公示页定期更新 · 最后更新：2026-06-17<br>
+  🐾 让每一只流浪小生命都找到温暖港湾
+</div>
+
+</div><!-- /wrap -->
+
+<!-- ══════════ PAYMENT MODAL ══════════ -->
+<div class="modal-overlay" id="payModal">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title" id="modalTitle">爱心支持</div>
+    <div class="modal-subtitle" id="modalSubtitle">扫码即可完成支持</div>
+    <div class="qr-box">
+      <!-- 替换为真实二维码：<img src="qr.png" style="width:100%;height:100%;border-radius:10px;"> -->
+      <div class="qr-box-icon">📱</div>
+      <div class="qr-box-hint">此处替换为<br>收款二维码图片</div>
+    </div>
+    <div class="modal-note" id="modalNote">请备注：狗狗名字 + 用途<br>例如：公主 寄养费</div>
+    <button class="modal-close" onclick="closeModal()">关 闭</button>
+  </div>
+</div>
+
+<!-- ══════════ FAB ══════════ -->
+<button class="fab" id="fabDonate">❤️ 捐款支持</button>
+
+<script>
+/* ════════════════════════════════════════
+   数据层 — 修改这里更新内容
+   status 值：
+     'capture'    = 🔍 待抓捕
+     'sterilize'  = ⚠️ 待绝育
+     'sterilized' = ✂️ 已绝育（待安置）
+     'place'      = 🆘 待安置
+     'placed'     = 🏠 已安置
+     'adopted'    = 🎉 已领养
+   actions 可选值：guardian / foster / sterilize / food / adopt
+════════════════════════════════════════ */
+var DOGS = [
+  {
+    id:1, em:'🐶', name:'公主', g:'母', age:'约3岁', src:'小区流浪',
+    status:'place',
+    desc:'被保安带走后志愿者走访发现生活质量不佳，已接出暂放医院，等待安置至禾韵山庄。',
+    guardian:{name:'虚位以待', avatar:'🏠', months:0, empty:true},
+    pct:45,
+    actions:['guardian','foster','food'],
+    logs:[
+      {date:'2026-06-17', text:'已从保安处接回，在宠物医院观察，精神状态良好，等待进入山庄。'},
+      {date:'2026-05-22', text:'发现被保安管控，生活条件较差，启动接回程序。'},
+      {date:'2026-03-10', text:'首次建档，发现于B区，温顺亲人。'}
+    ]
+  },
+  {
+    id:2, em:'🟡', name:'奶黄包', g:'母', age:'约2岁', src:'小区繁殖',
+    status:'capture',
+    desc:'包子和饺子的妈妈，警惕性高，不易抓捕。正尝试诱捕后进行绝育手术。',
+    guardian:null,
+    pct:20,
+    actions:['sterilize','food'],
+    logs:[
+      {date:'2026-06-10', text:'诱捕未果，已为现场投喂人提供狗粮5kg。'},
+      {date:'2026-05-18', text:'确认为包子、饺子生母，启动抓捕绝育计划。'}
+    ]
+  },
+  {
+    id:3, em:'🍡', name:'包子', g:'公', age:'约1.5岁', src:'小区繁殖',
+    status:'placed',
+    desc:'奶黄包之子，小区最受欢迎的狗之一。已完成绝育，由3栋张阿姨长期照顾，状态稳定。',
+    guardian:{name:'张阿姨', avatar:'👩', months:7, empty:false},
+    pct:90,
+    actions:['guardian','adopt'],
+    logs:[
+      {date:'2026-06-01', text:'月度体检正常，精神活泼，与居民关系融洽。'},
+      {date:'2025-12-15', text:'绝育手术顺利完成，术后恢复良好。'},
+      {date:'2025-11-05', text:'张阿姨正式认领云家长位，每月资助寄养费。'}
+    ]
+  },
+  {
+    id:4, em:'🥟', name:'饺子', g:'公', age:'约1.5岁', src:'小区繁殖',
+    status:'sterilized',
+    desc:'包子的兄弟，调皮好动，已完成绝育。曾短暂走失后被居民找回，腿部小伤已处理，寻找云家长。',
+    guardian:null,
+    pct:60,
+    actions:['guardian','foster','adopt'],
+    logs:[
+      {date:'2026-06-05', text:'健康状况良好，正在寻找云家长或领养家庭。'},
+      {date:'2026-04-20', text:'走失后在C区被发现，腿部轻微擦伤已处理。'},
+      {date:'2025-12-15', text:'与包子同批完成绝育手术。'}
+    ]
+  },
+  {
+    id:5, em:'🟠', name:'大黄', g:'公', age:'约6岁', src:'长期流浪',
+    status:'adopted',
+    desc:'小区资历最深的老狗，性格稳重温和。已被爱心居民领养，改名"旺财"，生活幸福美满。',
+    guardian:null,
+    pct:100,
+    actions:[],
+    logs:[
+      {date:'2026-03-01', text:'入住新家，新主人反馈旺财每天散步两次，适应良好。'},
+      {date:'2026-02-14', text:'爱心居民完成领养手续并签署领养协议。'},
+      {date:'2026-01-10', text:'绝育及疫苗全部完成，开放领养。'}
+    ]
+  },
+  {
+    id:6, em:'⬜', name:'小白', g:'母', age:'约2岁', src:'小区流浪',
+    status:'adopted',
+    desc:'全白短毛，温柔安静，深受居民喜爱。已被领养至附近小区，偶尔回来探望老朋友。',
+    guardian:null,
+    pct:100,
+    actions:[],
+    logs:[
+      {date:'2026-04-15', text:'领养家庭发来照片，小白在新家生活愉快。'},
+      {date:'2026-04-02', text:'完成领养手续，顺利迁入新家。'}
+    ]
+  },
+  {
+    id:7, em:'⚫', name:'黑豆', g:'公', age:'约4岁', src:'小区流浪',
+    status:'placed',
+    desc:'通体黑色，眼神明亮，善于看家。目前在禾韵山庄安置，健康状况良好，与其他狗狗相处融洽。',
+    guardian:{name:'李叔', avatar:'👴', months:5, empty:false},
+    pct:80,
+    actions:['guardian','adopt'],
+    logs:[
+      {date:'2026-06-10', text:'月度检查正常，体重稳定，与虎斑成为好朋友。'},
+      {date:'2026-01-20', text:'李叔认领云家长位，持续资助寄养费。'},
+      {date:'2026-01-05', text:'绝育完成，入住禾韵山庄。'}
+    ]
+  },
+  {
+    id:8, em:'🐯', name:'虎斑', g:'公', age:'约3岁', src:'小区流浪',
+    status:'placed',
+    desc:'虎纹花色，活泼好动，喜欢和人玩耍。已完成绝育，近期有家庭探视，正在评估中。',
+    guardian:null,
+    pct:72,
+    actions:['guardian','adopt'],
+    logs:[
+      {date:'2026-06-12', text:'王女士一家来访，互动顺畅，下周进行第二次见面评估。'},
+      {date:'2026-03-08', text:'绝育手术完成，进入禾韵山庄安置。'}
+    ]
+  },
+  {
+    id:9, em:'🟤', name:'毛毛球', g:'母', age:'约2岁', src:'居民遗弃',
+    status:'placed',
+    desc:'卷毛混血，性格黏人极易亲近。已有多户家庭表达领养意向，正在筛选最合适的领养家庭。',
+    guardian:{name:'王阿姨', avatar:'👩', months:3, empty:false},
+    pct:85,
+    actions:['adopt'],
+    logs:[
+      {date:'2026-06-15', text:'第三轮领养面谈完成，优选家庭初步确认，等待签约。'},
+      {date:'2026-04-28', text:'王阿姨临时寄养照顾，绝育已完成。'},
+      {date:'2026-04-10', text:'前主人遗弃，由居民发现后建档救助。'}
+    ]
+  },
+  {
+    id:10, em:'🐶', name:'花花', g:'母', age:'约3岁', src:'小区流浪',
+    status:'adopted',
+    desc:'黑白花色，曾受伤被紧急救治，痊愈后开放领养。已被领养至温江，新主人定期分享生活照片。',
+    guardian:null,
+    pct:100,
+    actions:[],
+    logs:[
+      {date:'2026-05-10', text:'新主人发来近照，花花完全适应新家，格外活泼。'},
+      {date:'2026-03-25', text:'完成领养，迁入温江新家。'},
+      {date:'2026-01-15', text:'腿伤完全康复，开放领养。'}
+    ]
+  },
+  {
+    id:11, em:'🥞', name:'大饼', g:'公', age:'约5岁', src:'居民遗弃',
+    status:'placed',
+    desc:'被前主人遗弃于小区门口，体型偏胖但性格温和。正进行减重计划，从18kg降至16.5kg，等待领养。',
+    guardian:null,
+    pct:55,
+    actions:['guardian','foster','adopt'],
+    logs:[
+      {date:'2026-06-01', text:'本月体重16.5kg，健康各项指标正常，继续减重中。'},
+      {date:'2026-04-15', text:'开始每日运动和控食减重计划，初始体重18kg。'},
+      {date:'2026-04-02', text:'遗弃建档，紧急救助。'}
+    ]
+  },
+  {
+    id:12, em:'🍊', name:'小橘', g:'公', age:'约1岁', src:'小区繁殖',
+    status:'sterilize',
+    desc:'橙色幼犬，在小区出生，活力充沛好奇心强。首次体检正常，绝育手术预约进行中。',
+    guardian:null,
+    pct:30,
+    actions:['sterilize','guardian','food'],
+    logs:[
+      {date:'2026-06-08', text:'已预约绝育手术，计划6月下旬进行。'},
+      {date:'2026-05-30', text:'首次体检良好，各项指标正常。'},
+      {date:'2026-05-20', text:'正式纳入救助体系建档。'}
+    ]
+  }
+];
+
+var BOARD = [
+  {name:'王大哥',    avatar:'👨', months:12, dogs:['黑豆','大黄'],   isHero:false},
+  {name:'李阿姨',    avatar:'👩', months:10, dogs:['包子','花花'],   isHero:false},
+  {name:'张叔叔',    avatar:'👴', months:9,  dogs:['大饼'],          isHero:false},
+  {name:'小区志愿者',avatar:'🤝', months:8,  dogs:['虎斑','小白'],   isHero:true},
+  {name:'马女士',    avatar:'👩', months:7,  dogs:['包子'],          isHero:false},
+  {name:'王阿姨',    avatar:'👩', months:3,  dogs:['毛毛球'],        isHero:false}
+];
+
+/* ════════════════════════════════════════
+   配置映射
+════════════════════════════════════════ */
+var STATUS_MAP = {
+  capture:   {label:'🔍 待抓捕',  cls:'s-capture'},
+  sterilize: {label:'⚠️ 待绝育',  cls:'s-sterilize'},
+  sterilized:{label:'✂️ 已绝育',  cls:'s-sterilized'},
+  place:     {label:'🆘 待安置',  cls:'s-place'},
+  placed:    {label:'🏠 已安置',  cls:'s-placed'},
+  adopted:   {label:'🎉 已领养',  cls:'s-adopted'}
+};
+var ACTION_MAP = {
+  guardian: {label:'☁️ 认领云家长', cls:'atag-guardian'},
+  foster:   {label:'🏠 支持寄养费', cls:'atag-foster'},
+  sterilize:{label:'✂️ 支持绝育',   cls:'atag-sterilize'},
+  food:     {label:'🛍️ 物资投喂',   cls:'atag-food'},
+  adopt:    {label:'🐶 申请领养',   cls:'atag-adopt'}
+};
+
+function pctColor(p){
+  if(p>=80) return '#22C55E';
+  if(p>=50) return '#F59E0B';
+  return '#EF4444';
+}
+
+/* ════════════════════════════════════════
+   渲染狗狗卡片
+════════════════════════════════════════ */
+function renderDogs(filter){
+  var wrap = document.getElementById('dogsWrap');
+  var list = DOGS.filter(function(d){
+    if(filter==='all') return true;
+    if(filter==='urgent') return d.status==='capture'||d.status==='sterilize'||d.status==='place';
+    if(filter==='placed') return d.status==='placed'||d.status==='sterilized';
+    if(filter==='adopted') return d.status==='adopted';
+    return true;
+  });
+  if(list.length===0){
+    wrap.innerHTML='<div style="text-align:center;padding:32px;color:var(--t3);font-size:14px;">暂无此分类犬只</div>';
+    return;
+  }
+  wrap.innerHTML = list.map(function(d){
+    var st = STATUS_MAP[d.status]||{label:'—',cls:''};
+    /* 云家长区 */
+    var gZone = '';
+    if(d.guardian!==null){
+      var gSlot = d.guardian.empty
+        ? '<span style="color:var(--t3);font-size:12px;">虚位以待，点击认领 →</span>'
+        : '<span class="g-name">'+d.guardian.avatar+' '+d.guardian.name+' · '+d.guardian.months+'个月</span>';
+      gZone = '<div class="gz"><div class="gz-title">🏠 云家长位</div><div class="gz-slot">'+gSlot+'</div></div>';
+    }
+    /* 行动标签 */
+    var atagsHTML = (d.actions&&d.actions.length>0)
+      ? '<div class="atag-row">'+d.actions.map(function(a){
+          var am=ACTION_MAP[a]||{label:a,cls:''};
+          return '<span class="atag '+am.cls+'" data-action="'+a+'" data-id="'+d.id+'">'+am.label+'</span>';
+        }).join('')+'</div>'
+      : '';
+    /* 时间线 */
+    var tlHTML = '';
+    if(d.logs&&d.logs.length>0){
+      tlHTML = '<div class="tl-toggle" data-id="'+d.id+'" onclick="toggleTL(this)">'
+        +'<span class="tl-toggle-label">📅 最新动态（'+d.logs.length+'条）</span>'
+        +'<span class="tl-icon">▾</span>'
+      +'</div>'
+      +'<div class="tl-body" id="tl-'+d.id+'">'
+        +d.logs.map(function(log){
+          return '<div class="tl-item"><div class="tl-date">'+log.date+'</div><div class="tl-text">'+log.text+'</div></div>';
+        }).join('')
+      +'</div>';
+    }
+    return '<div class="dcard" id="dog-'+d.id+'">'
+      +'<div class="dcard-head">'
+        +'<div class="demo">'+d.em+'</div>'
+        +'<div class="dcard-hi">'
+          +'<div class="dcard-nr"><span class="dname">'+d.name+'</span><span class="sbadge '+st.cls+'">'+st.label+'</span></div>'
+          +'<div class="dmeta">'+d.g+' · '+d.age+' · '+d.src+'</div>'
+        +'</div>'
+      +'</div>'
+      +'<div class="ddesc">'+d.desc+'</div>'
+      +gZone
+      +atagsHTML
+      +'<div class="dpct-wrap"><div class="dpct-track"><div class="dpct-fill" style="width:'+d.pct+'%;background:'+pctColor(d.pct)+'"></div></div></div>'
+      +tlHTML
+    +'</div>';
+  }).join('');
+  /* 行动标签事件 */
+  wrap.querySelectorAll('.atag').forEach(function(tag){
+    tag.addEventListener('click',function(){
+      var action = tag.getAttribute('data-action');
+      var id = parseInt(tag.getAttribute('data-id'));
+      var dog = DOGS.find(function(d){return d.id===id;});
+      var am = ACTION_MAP[action]||{label:action};
+      openModal(am.label, dog);
+    });
+  });
+}
+
+/* ════════════════════════════════════════
+   渲染排行榜
+════════════════════════════════════════ */
+function renderBoard(){
+  var ri=['🥇','🥈','🥉','4️⃣','5️⃣','6️⃣','7️⃣','8️⃣','9️⃣','🔟'];
+  document.getElementById('boardWrap').innerHTML = BOARD.map(function(b,i){
+    var hs = b.isHero ? 'border:1.5px solid var(--o);background:var(--ol);' : '';
+    return '<div class="board-item" style="'+hs+'">'
+      +'<div class="board-rank">'+(ri[i]||'')+'</div>'
+      +'<div class="board-avatar">'+b.avatar+'</div>'
+      +'<div class="board-info">'
+        +'<div class="board-name">'+b.name+(b.isHero?' 🌟':'')+'</div>'
+        +'<div class="board-dogs">云养：'+b.dogs.join('、')+'</div>'
+      +'</div>'
+      +'<div class="board-right"><div class="board-months">'+b.months+'</div><div class="board-label">个月</div></div>'
+    +'</div>';
+  }).join('');
+}
+
+/* ════════════════════════════════════════
+   自动统计
+════════════════════════════════════════ */
+function updateStats(){
+  var total = DOGS.length;
+  var ster  = DOGS.filter(function(d){return d.status==='sterilized'||d.status==='placed'||d.status==='adopted';}).length;
+  var place = DOGS.filter(function(d){return d.status==='placed'||d.status==='adopted';}).length;
+  var adop  = DOGS.filter(function(d){return d.status==='adopted';}).length;
+  document.getElementById('statTotal').textContent   = total;
+  document.getElementById('statSter').textContent    = ster;
+  document.getElementById('statAdopted').textContent = adop;
+  document.getElementById('sterText').textContent    = ster+' / '+total;
+  document.getElementById('placeText').textContent   = place+' / '+total;
+  setTimeout(function(){
+    document.getElementById('sterBar').style.width  = Math.round(ster/total*100)+'%';
+    document.getElementById('placeBar').style.width = Math.round(place/total*100)+'%';
+  },400);
+}
+
+/* ════════════════════════════════════════
+   时间线折叠
+════════════════════════════════════════ */
+function toggleTL(btn){
+  var id = btn.getAttribute('data-id');
+  var body = document.getElementById('tl-'+id);
+  var open = body.classList.toggle('open');
+  btn.classList.toggle('open', open);
+}
+
+/* ════════════════════════════════════════
+   支付 Modal
+════════════════════════════════════════ */
+function openModal(actionLabel, dog){
+  document.getElementById('modalTitle').textContent    = actionLabel||'爱心支持';
+  document.getElementById('modalSubtitle').textContent = dog ? ('为 '+dog.name+' 提供支持') : '扫码即可完成支持';
+  document.getElementById('modalNote').innerHTML       = dog
+    ? ('请备注：<strong>'+dog.name+' + 用途</strong><br>例如：'+dog.name+' 寄养费')
+    : '请备注捐款用途<br>所有账目每月公示，感谢您的支持！';
+  document.getElementById('payModal').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){
+  document.getElementById('payModal').classList.remove('open');
+  document.body.style.overflow='';
+}
+document.getElementById('payModal').addEventListener('click',function(e){if(e.target===this)closeModal();});
+
+/* ════════════════════════════════════════
+   筛选按钮
+════════════════════════════════════════ */
+document.querySelectorAll('.fbtn').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    document.querySelectorAll('.fbtn').forEach(function(b){b.classList.remove('on');});
+    btn.classList.add('on');
+    renderDogs(btn.getAttribute('data-f'));
+  });
+});
+
+/* ════════════════════════════════════════
+   Q&A 折叠
+════════════════════════════════════════ */
+document.querySelectorAll('.qa-q').forEach(function(q){
+  q.addEventListener('click',function(){
+    var item=q.parentElement;
+    var was=item.classList.contains('open');
+    document.querySelectorAll('.qa-item').forEach(function(i){i.classList.remove('open');});
+    if(!was)item.classList.add('open');
+  });
+});
+
+/* ════════════════════════════════════════
+   CTA 按钮
+════════════════════════════════════════ */
+document.getElementById('donateBtn').addEventListener('click',function(){openModal('❤️ 爱心捐款',null);});
+document.getElementById('fabDonate').addEventListener('click',function(){openModal('❤️ 爱心捐款',null);});
+document.getElementById('groupBtn').addEventListener('click',function(){
+  alert('请联系李兵夫妇或业主志愿者加入"家园共治群"。\n欢迎您的加入！');
+});
+document.getElementById('joinBoardBtn').addEventListener('click',function(){
+  openModal('☁️ 成为云家长',null);
+  document.getElementById('modalNote').innerHTML='认领后您的名字将显示在排行榜和狗狗档案上<br>每月收到照片和动态，感谢您的持续陪伴！';
+});
+
+/* ════════════════════════════════════════
+   收支数字（替换为真实数据）
+════════════════════════════════════════ */
+document.getElementById('totalIn').textContent  = '¥14,036.83';
+document.getElementById('totalOut').textContent = '¥13,436.27';
+document.getElementById('balance').textContent  = '¥600.56';
+
+/* ════════════════════════════════════════
+   初始化
+════════════════════════════════════════ */
+renderDogs('all');
+renderBoard();
+updateStats();
+
+/*
+ =====================================================================
+ 维护说明（不需要懂代码！）
+
+ 1. 更新狗狗数据 → 修改上方 DOGS 数组
+    status 可选值：capture / sterilize / sterilized / place / placed / adopted
+    logs   最新的放最前面，格式：{date:'2026-06-17', text:'说明文字'}
+    actions 可选：guardian / foster / sterilize / food / adopt
+    guardian null = 无家长位；{name,avatar,months,empty:false} = 已认领；empty:true = 虚位
+
+ 2. 更新排行榜 → 修改 BOARD 数组
+
+ 3. 更新收支 → 修改底部三行 textContent 的值
+
+ 4. 替换收款二维码 → 将 .qr-box 内容换为 <img src="qr.png" ...>
+
+ 5. 更新顶部公告 → 修改 noticeBar 的文字
+
+ 统计数字（已绝育/已安置/已领养）由程序自动计算，无需手动修改。
+ =====================================================================
+*/
+</script>
+</body>
+</html>
